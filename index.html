@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EduBridge - Learning for All</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Custom CSS */
+      .video-modal {
+        transition: opacity 0.3s ease;
+      }
+      :root {
+        --primary: #4f46e5;
+        --secondary: #10b981;
+        --accent: #f59e0b;
+      }
+
+      .btn-primary {
+        background-color: var(--primary);
+        color: white;
+      }
+
+      .btn-primary:hover {
+        background-color: #4338ca;
+      }
+
+      .btn-secondary {
+        background-color: var(--secondary);
+        color: white;
+      }
+
+      .progress-bar {
+        height: 8px;
+        background-color: #e5e7eb;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background-color: var(--secondary);
+        transition: width 0.3s ease;
+      }
+
+      .lesson-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      }
+
+      .offline-badge {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+      }
+
+      .language-selector {
+        width: 120px;
+      }
+
+      /* Animation */
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      .animate-pulse {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .header-content {
+          flex-direction: column;
+        }
+
+        .hero-text {
+          text-align: center;
+        }
+
+        .nav-links {
+          flex-direction: column;
+          gap: 0;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 font-sans" data-lang="en">
+    <!-- Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+      <div
+        class="container mx-auto px-4 py-3 flex justify-between items-center header-content"
+      >
+        <div class="flex items-center">
+          <img
+            src="logo.jpg"
+            alt="EduBridge logo - an open book with a bridge icon"
+            class="mr-3 h-8"
+          />
+          <h1 class="text-xl font-bold text-gray-800">EduBridge</h1>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <div class="relative language-selector">
+            <select
+              id="language-selector"
+              class="block appearance-none w-full bg-white border border-gray-300 text-gray-700 py-2 px-4 pr-8 rounded leading-tight focus:outline-none focus:border-blue-500"
+              onchange="changeLanguage()"
+            >
+              <option value="en">English</option>
+              <option value="hi">हिंदी (Hindi)</option>
+              <option value="bn">বাংলা (Bengali)</option>
+            </select>
+            <div
+              class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700"
+            >
+              <i class="fas fa-chevron-down"></i>
+            </div>
+          </div>
+
+          <nav class="hidden md:block">
+            <ul class="flex space-x-6 nav-links">
+              <li>
+                <a href="#home" class="text-gray-700 hover:text-blue-600"
+                  >Home</a
+                >
+              </li>
+              <li>
+                <a href="#features" class="text-gray-700 hover:text-blue-600"
+                  >Features</a
+                >
+              </li>
+              <li>
+                <a href="#contact" class="text-gray-700 hover:text-blue-600"
+                  >Contact</a
+                >
+              </li>
+            </ul>
+          </nav>
+
+          <button class="md:hidden text-gray-700">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="py-16 bg-gradient-to-r from-blue-50 to-indigo-50">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center">
+          <div class="md:w-1/2 hero-text mb-8 md:mb-0">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+              Learn. Grow. Empower.
+            </h1>
+            <p class="text-lg text-gray-600 mb-6">
+              EduBridge provides free, high-quality education to underprivileged
+              students across India. Access curriculum-aligned lessons anytime,
+              anywhere.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+              <button
+                class="btn-primary py-3 px-6 rounded-lg font-medium transition duration-300"
+                onclick="window.location='#start-learning'"
+              >
+                Start Learning <i class="fas fa-arrow-right ml-2"></i>
+              </button>
+              <button
+                class="bg-white text-blue-600 border border-blue-600 py-3 px-6 rounded-lg font-medium hover:bg-blue-50 transition duration-300"
+                onclick="window.location='#volunteer'"
+              >
+                Volunteer <i class="fas fa-hands-helping ml-2"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="md:w-1/2 flex justify-center">
+            <img
+              src="./WhatsApp Image 2025-07-29 at 14.47.25_281d5acd.jpg "
+              alt="Happy students from diverse backgrounds studying together with digital devices"
+              class="rounded-lg shadow-lg max-w-full h-auto"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NGO Info -->
+    <section class="py-12 bg-white">
+      <div class="container mx-auto px-4 text-center">
+        <div class="max-w-3xl mx-auto">
+          <h2 class="text-2xl font-bold text-gray-800 mb-6">
+            In partnership with
+          </h2>
+          <div
+            class="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-8 rounded-lg shadow-lg mb-8"
+          >
+            <h3 class="text-3xl font-bold mb-4">
+              All India Helping Care Foundation
+            </h3>
+            <p class="text-lg">
+              "Empowering communities through education and technology since
+              2010."
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">
+          Key Features
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-8">
+          <!-- Feature 1 -->
+          <div
+            class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300"
+          >
+            <div class="text-blue-500 text-4xl mb-4">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Mobile-First Design</h3>
+            <p class="text-gray-600">
+              Optimized for low-end smartphones, works even on 2G networks.
+            </p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div
+            class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300"
+          >
+            <div class="text-green-500 text-4xl mb-4">
+              <i class="fas fa-wifi-slash"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Offline Access</h3>
+            <p class="text-gray-600">
+              Download lessons and learn without internet connection.
+            </p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div
+            class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300"
+          >
+            <div class="text-yellow-500 text-4xl mb-4">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <h3 class="text-xl font-semibold mb-3">Progress Tracking</h3>
+            <p class="text-gray-600">
+              Monitor your learning journey with badges and certificates.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Dashboard Preview -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">
+          Student Dashboard
+        </h2>
+
+        <div class="bg-indigo-50 p-6 rounded-lg shadow-inner">
+          <div class="flex justify-between items-center mb-6">
+            <h3 class="text-xl font-semibold">Select Your Class</h3>
+            <div class="flex items-center space-x-2">
+              <span class="text-sm text-gray-600">Welcome, Rahul!</span>
+              <div
+                class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center"
+              >
+                <i class="fas fa-user text-blue-500"></i>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <button
+              class="bg-white py-3 px-4 rounded-lg shadow-sm hover:bg-blue-50 transition duration-300 border border-blue-100"
+            >
+              Class 5
+            </button>
+            <button
+              class="bg-white py-3 px-4 rounded-lg shadow-sm hover:bg-blue-50 transition duration-300"
+            >
+              Class 6
+            </button>
+            <button
+              class="bg-white py-3 px-4 rounded-lg shadow-sm hover:bg-blue-50 transition duration-300"
+            >
+              Class 7
+            </button>
+            <button
+              class="bg-white py-3 px-4 rounded-lg shadow-sm hover:bg-blue-50 transition duration-300"
+            >
+              Class 8
+            </button>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-md p-4 mb-6">
+            <h4 class="font-semibold mb-3">Mathematics - Class 8</h4>
+            <div class="space-y-3">
+              <div
+                class="lesson-card bg-blue-50 p-3 rounded-lg relative transition duration-300"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h5 class="font-medium">
+                      Chapter 3: Introduction to Algebra
+                    </h5>
+                    <p class="text-sm text-gray-600">12 min • Video Lesson</p>
+                  </div>
+                  <button
+                    class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm"
+                    onclick="playVideo('https://www.youtube.com/embed/dQ_80CmizsA')"
+                  >
+                    Start
+                  </button>
+                </div>
+                <div
+                  class="offline-badge bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full"
+                >
+                  <i class="fas fa-download mr-1"></i> Available Offline
+                </div>
+              </div>
+
+              <div
+                class="lesson-card bg-blue-50 p-3 rounded-lg relative transition duration-300"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h5 class="font-medium">Chapter 4: Linear Equations</h5>
+                    <p class="text-sm text-gray-600">15 min • Video Lesson</p>
+                  </div>
+                  <button
+                    class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm"
+                    onclick="playVideo('https://www.youtube.com/embed/F15_ENGpX6s')"
+                  >
+                    Start
+                  </button>
+                </div>
+                <div
+                  class="offline-badge bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full"
+                >
+                  <i class="fas fa-download mr-1"></i> Available Offline
+                </div>
+              </div>
+              <div
+                class="video-modal hidden fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center"
+              >
+                <div class="bg-white rounded-lg w-full max-w-4xl p-4 relative">
+                  <button
+                    class="absolute -top-10 right-0 text-white text-2xl"
+                    onclick="closeVideo()"
+                  >
+                    &times;
+                  </button>
+                  <div class="aspect-w-16 aspect-h-9">
+                    <iframe
+                      id="videoFrame"
+                      class="w-full h-96"
+                      frameborder="0"
+                      allowfullscreen
+                    ></iframe>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="lesson-card bg-blue-50 p-3 rounded-lg relative transition duration-300"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h5 class="font-medium">
+                      Chapter 5: Algebraic Expressions
+                    </h5>
+                    <p class="text-sm text-gray-600">16 min • Video Lesson</p>
+                  </div>
+                  <button
+                    class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm"
+                    onclick="playVideo('https://www.youtube.com/embed/302eJ3TzJQU')"
+                  >
+                    Start
+                  </button>
+                </div>
+                <div
+                  class="offline-badge bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full"
+                >
+                  <i class="fas fa-download mr-1"></i> Available Offline
+                </div>
+              </div>
+              <div
+                class="lesson-card bg-blue-50 p-3 rounded-lg relative transition duration-300"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h5 class="font-medium">
+                      Chapter 6: Basic Geometry Concepts
+                    </h5>
+                    <p class="text-sm text-gray-600">14 min • Video Lesson</p>
+                  </div>
+                  <button
+                    class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm"
+                    onclick="playVideo('https://www.youtube.com/embed/302eJ3TzJQU')"
+                  >
+                    Start
+                  </button>
+                </div>
+                <div
+                  class="offline-badge bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full"
+                >
+                  <i class="fas fa-download mr-1"></i> Available Offline
+                </div>
+              </div>
+
+              <div
+                class="lesson-card bg-blue-50 p-3 rounded-lg relative transition duration-300"
+              >
+                <div class="flex justify-between items-center">
+                  <div>
+                    <h5 class="font-medium">
+                      Chapter 7: Triangles and Quadrilaterals
+                    </h5>
+                    <p class="text-sm text-gray-600">18 min • Video Lesson</p>
+                  </div>
+                  <button
+                    class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm"
+                    onclick="playVideo('https://www.youtube.com/embed/vRIArmvVlpI?si=IpROQFBdAPAqgRpE')"
+                  >
+                    Start
+                  </button>
+                </div>
+                <div
+                  class="offline-badge bg-green-100 text-green-800 text-xs px-2 py-1 rounded-full"
+                >
+                  <i class="fas fa-download mr-1"></i> Available Offline
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-lg shadow-md p-4">
+            <h4 class="font-semibold mb-2">Your Progress</h4>
+            <div class="flex items-center space-x-4 mb-3">
+              <div
+                class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center text-green-600"
+              >
+                <i class="fas fa-trophy"></i>
+              </div>
+              <div>
+                <p class="text-sm text-gray-600">Mathematics</p>
+                <div class="flex items-center space-x-2">
+                  <div class="progress-bar w-32 rounded-full">
+                    <div
+                      class="progress-fill rounded-full"
+                      style="width: 65%"
+                    ></div>
+                  </div>
+                  <span class="text-xs font-medium">65%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Start Learning Section -->
+    <section id="start-learning" class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-8">
+          Start Your Learning Journey
+        </h2>
+        <div class="max-w-3xl mx-auto bg-indigo-50 p-8 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-4">Register as a Student</h3>
+          <form
+            id="studentForm"
+            class="space-y-4"
+            onsubmit="registerStudent(event)"
+          >
+            <div
+              id="registrationSuccess"
+              class="hidden p-4 mb-4 text-sm text-green-700 bg-green-100 rounded-lg"
+            >
+              Thank you for registering! Your student account is now active. You
+              can now log in and start learning.
+            </div>
+            <div
+              id="registrationError"
+              class="hidden p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg"
+            ></div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="student-name" class="block text-sm font-medium mb-1"
+                  >Full Name</label
+                >
+                <input
+                  type="text"
+                  id="student-name"
+                  name="name"
+                  required
+                  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium mb-1"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label for="class" class="block text-sm font-medium mb-1"
+                  >Class/Grade</label
+                >
+                <select
+                  id="class"
+                  name="class"
+                  required
+                  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  <option value="5">Class 5</option>
+                  <option value="6">Class 6</option>
+                  <option value="7">Class 7</option>
+                  <option value="8">Class 8</option>
+                </select>
+              </div>
+              <div>
+                <label for="phone" class="block text-sm font-medium mb-1"
+                  >Phone Number</label
+                >
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  required
+                  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+            </div>
+            <button
+              type="submit"
+              class="btn-primary py-3 px-6 rounded-lg font-medium transition duration-300 w-full"
+            >
+              Sign Up <i class="fas fa-user-graduate ml-2"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Volunteer Section -->
+    <section id="volunteer" class="py-16 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-8">Become a Volunteer</h2>
+        <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-md">
+          <h3 class="text-xl font-semibold mb-4">Volunteer Application</h3>
+          <form class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="volunteer-name"
+                  class="block text-sm font-medium mb-1"
+                  >Full Name</label
+                >
+                <input
+                  type="text"
+                  id="volunteer-name"
+                  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+              <div>
+                <label
+                  for="volunteer-email"
+                  class="block text-sm font-medium mb-1"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  id="volunteer-email"
+                  class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+            </div>
+            <div>
+              <label for="skills" class="block text-sm font-medium mb-1"
+                >Skills/Expertise</label
+              >
+              <textarea
+                id="skills"
+                rows="2"
+                class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              ></textarea>
+            </div>
+            <div>
+              <label for="availability" class="block text-sm font-medium mb-1"
+                >Availability (hours per week)</label
+              >
+              <select
+                id="availability"
+                class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              >
+                <option value="1-5">1-5 hours</option>
+                <option value="5-10">5-10 hours</option>
+                <option value="10+">10+ hours</option>
+              </select>
+            </div>
+            <button
+              type="submit"
+              class="btn-secondary py-3 px-6 rounded-lg font-medium transition duration-300 w-full"
+            >
+              Apply to Volunteer <i class="fas fa-hand-holding-heart ml-2"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="py-16 bg-gray-800 text-white">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Contact Us</h2>
+
+        <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+          <div>
+            <h3 class="text-xl font-semibold mb-4">
+              All India Helping Care Foundation
+            </h3>
+            <div class="space-y-3">
+              <p class="flex items-start">
+                <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-300"></i>
+                <span>1/1 Duke Road, Shibpur, Howrah, West Bengal 711102</span>
+              </p>
+              <p class="flex items-center">
+                <i class="fas fa-phone-alt mr-3 text-blue-300"></i>
+                <span>+91 98765 43210</span>
+              </p>
+              <p class="flex items-center">
+                <i class="fas fa-envelope mr-3 text-blue-300"></i>
+                <span>info@allindiahelpingcare.com</span>
+              </p>
+              <p class="flex items-center">
+                <i class="fas fa-globe mr-3 text-blue-300"></i>
+                <span>www.allindiahelpingcare.com</span>
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xl font-semibold mb-4">Send us a message</h3>
+            <form class="space-y-4">
+              <div>
+                <label for="name" class="block text-sm font-medium mb-1"
+                  >Your Name</label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium mb-1"
+                  >Email Address</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                />
+              </div>
+              <div>
+                <label for="message" class="block text-sm font-medium mb-1"
+                  >Message</label
+                >
+                <textarea
+                  id="message"
+                  rows="4"
+                  class="w-full px-4 py-2 rounded-lg bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="btn-primary py-3 px-6 rounded-lg font-medium transition duration-300 w-full"
+              >
+                Send Message <i class="fas fa-paper-plane ml-2"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-8">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="mb-4 md:mb-0">
+            <div class="flex items-center mb-2">
+              <img
+                src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e34a7ecf-d235-4370-9ff6-a49cf306275e.png"
+                alt="EduBridge logo"
+                class="mr-2 h-6"
+              />
+              <h3 class="text-lg font-semibold">EduBridge</h3>
+            </div>
+            <p class="text-sm">
+              A project of All India Helping Care Foundation
+            </p>
+            <p class="text-xs mt-1">
+              Head Office: 1/1 Duke Road, Shibpur, Howrah, West Bengal 711102
+            </p>
+          </div>
+
+          <div class="flex space-x-6 mb-4 md:mb-0">
+            <a href="#" class="hover:text-blue-300 transition duration-300">
+              <i class="fab fa-facebook-f text-xl"></i>
+            </a>
+            <a href="#" class="hover:text-blue-300 transition duration-300">
+              <i class="fab fa-twitter text-xl"></i>
+            </a>
+            <a href="#" class="hover:text-blue-300 transition duration-300">
+              <i class="fab fa-instagram text-xl"></i>
+            </a>
+            <a href="#" class="hover:text-blue-300 transition duration-300">
+              <i class="fab fa-youtube text-xl"></i>
+            </a>
+          </div>
+
+          <div class="text-sm">
+            <p>&copy; 2023 EduBridge. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      function playVideo(url) {
+        const modal = document.querySelector(".video-modal");
+        const frame = document.getElementById("videoFrame");
+        frame.src = url;
+        modal.classList.remove("hidden");
+      }
+
+      function closeVideo() {
+        const modal = document.querySelector(".video-modal");
+        const frame = document.getElementById("videoFrame");
+        frame.src = "";
+        modal.classList.add("hidden");
+      }
+
+      function changeLanguage() {
+        const lang = document.getElementById("language-selector").value;
+        document.body.setAttribute("data-lang", lang);
+
+        // Hide all language content
+        document
+          .querySelectorAll(".en-content, .hi-content, .bn-content")
+          .forEach((el) => {
+            el.classList.add("hidden");
+          });
+
+        // Show selected language content
+        document.querySelectorAll(`.${lang}-content`).forEach((el) => {
+          el.classList.remove("hidden");
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        // Mobile menu toggle
+        const mobileMenuBtn = document.querySelector(".md\\:hidden");
+        const navLinks = document.querySelector(".nav-links");
+
+        if (mobileMenuBtn && navLinks) {
+          mobileMenuBtn.addEventListener("click", function () {
+            navLinks.classList.toggle("hidden");
+          });
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute("href")).scrollIntoView({
+              behavior: "smooth",
+            });
+          });
+        });
+
+        // Initialize language
+        changeLanguage();
+      });
+
+      async function registerStudent(event) {
+        event.preventDefault();
+        const form = event.target;
+        const submitBtn = form.querySelector('button[type="submit"]');
+
+        // Show loading state
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="fas fa-spinner fa-spin mr-2"></i> Processing...`;
+
+        try {
+          const formData = new FormData(form);
+          const response = await fetch("/register", {
+            method: "POST",
+            body: formData,
+          });
+
+          const result = await response.json();
+
+          if (response.ok) {
+            document
+              .getElementById("registrationSuccess")
+              .classList.remove("hidden");
+            form.reset();
+          } else {
+            document.getElementById("registrationError").innerText =
+              result.error || "Registration failed. Please check your details.";
+            document
+              .getElementById("registrationError")
+              .classList.remove("hidden");
+          }
+        } catch (error) {
+          document.getElementById("registrationError").innerText =
+            "Network error. Please check your internet connection and try again.";
+          document
+            .getElementById("registrationError")
+            .classList.remove("hidden");
+        } finally {
+          // Restore button state
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `Sign Up <i class="fas fa-user-graduate ml-2"></i>`;
+        }
+      }
+    </script>
+  </body>
+</html>
